@@ -24,7 +24,7 @@ const AuthForm = <T extends FieldValues>({ schema, defaultValues, formType, onSu
 
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: defaultValues as DefaultValues<T>,
+    defaultValues: defaultValues as DefaultValues<T>
   });
 
   const handleSubmit: SubmitHandler<T> = async (data) => {
@@ -32,13 +32,13 @@ const AuthForm = <T extends FieldValues>({ schema, defaultValues, formType, onSu
 
     if (result?.success) {
       toast.success("Success", {
-        description: formType === "SIGN_IN" ? "Signed in successfully" : "Signed up successfully",
+        description: formType === "SIGN_IN" ? "Signed in successfully" : "Signed up successfully"
       });
 
       router.push(ROUTES.HOME);
     } else {
       toast.error(`Error ${result?.status}`, {
-        description: result?.error?.message,
+        description: result?.error?.message
       });
     }
   };

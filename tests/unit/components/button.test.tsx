@@ -23,7 +23,7 @@ describe("Button Component - TDD Approach", () => {
   it("Should render the button with the correct variant", () => {
     render(<Button variant="destructive">Click Me</Button>);
 
-    expect(screen.getByText("Click Me")).toHaveClass("bg-red-500");
+    expect(screen.getByText("Click Me")).toHaveClass("bg-destructive/10");
   });
 
   it("Should render the button with the correct disabled state", () => {

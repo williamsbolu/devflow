@@ -21,7 +21,7 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "../ui/input";
 
 const Editor = dynamic(() => import("@/components/editor"), {
-  ssr: false,
+  ssr: false
 });
 
 interface Params {
@@ -39,12 +39,11 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
     defaultValues: {
       title: question?.title || "",
       content: question?.content || "",
-      tags: question?.tags.map((tag) => tag.name) || [],
-    },
+      tags: question?.tags.map((tag) => tag.name) || []
+    }
   });
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, field: { value: string[] }) => {
-    console.log(field, e);
     if (e.key === "Enter") {
       e.preventDefault();
       const tagInput = e.currentTarget.value.trim();
@@ -56,12 +55,12 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
       } else if (tagInput.length > 15) {
         form.setError("tags", {
           type: "manual",
-          message: "Tag should be less than 15 characters",
+          message: "Tag should be less than 15 characters"
         });
       } else if (field.value.includes(tagInput)) {
         form.setError("tags", {
           type: "manual",
-          message: "Tag already exists",
+          message: "Tag already exists"
         });
       }
     }
@@ -75,7 +74,7 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
     if (newTags.length === 0) {
       form.setError("tags", {
         type: "manual",
-        message: "Tags are required",
+        message: "Tags are required"
       });
     }
   };
@@ -85,18 +84,18 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
       if (isEdit && question) {
         const result = await editQuestion({
           questionId: question?._id,
-          ...data,
+          ...data
         });
 
         if (result.success) {
           toast.success("Success", {
-            description: "Question updated successfully",
+            description: "Question updated successfully"
           });
 
           if (result.data) router.push(ROUTES.QUESTION(result.data._id));
         } else {
           toast.error(`Error ${result.status}`, {
-            description: result.error?.message || "Something went wrong",
+            description: result.error?.message || "Something went wrong"
           });
         }
 
@@ -106,13 +105,13 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
 
       if (result.success) {
         toast.success("Success", {
-          description: "Question created successfully",
+          description: "Question created successfully"
         });
 
         if (result.data) router.push(ROUTES.QUESTION(result.data._id));
       } else {
         toast.error(`Error ${result.status}`, {
-          description: result.error?.message || "Something went wrong",
+          description: result.error?.message || "Something went wrong"
         });
       }
     });

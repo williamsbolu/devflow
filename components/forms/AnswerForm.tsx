@@ -18,7 +18,7 @@ import { api } from "@/lib/api";
 import { AnswerSchema } from "@/lib/validations";
 
 const Editor = dynamic(() => import("@/components/editor"), {
-  ssr: false,
+  ssr: false
 });
 
 interface Props {
@@ -37,22 +37,22 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
   const form = useForm<z.infer<typeof AnswerSchema>>({
     resolver: zodResolver(AnswerSchema),
     defaultValues: {
-      content: "",
-    },
+      content: ""
+    }
   });
 
   const handleSubmit = async (values: z.infer<typeof AnswerSchema>) => {
     startAnsweringTransition(async () => {
       const result = await createAnswer({
         questionId,
-        content: values.content,
+        content: values.content
       });
 
       if (result.success) {
         form.reset();
 
         toast.success("Success", {
-          description: "Your answer has been posted successfully",
+          description: "Your answer has been posted successfully"
         });
 
         if (editorRef.current) {
@@ -60,7 +60,7 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
         }
       } else {
         toast.error("Error", {
-          description: result.error?.message,
+          description: result.error?.message
         });
       }
     });
@@ -69,7 +69,7 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
   const generateAIAnswer = async () => {
     if (session.status !== "authenticated") {
       return toast.error("Please log in", {
-        description: "You need to be logged in to use this feature",
+        description: "You need to be logged in to use this feature"
       });
     }
 
@@ -77,14 +77,12 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
 
     const userAnswer = editorRef.current?.getMarkdown();
 
-
     try {
-      const { success, data, error } = await api.ai.getAnswer(questionTitle, questionContent,
-        userAnswer);
+      const { success, data, error } = await api.ai.getAnswer(questionTitle, questionContent, userAnswer);
 
       if (!success) {
         return toast.error("Error", {
-          description: error?.message,
+          description: error?.message
         });
       }
 
@@ -98,11 +96,11 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
       }
 
       toast.success("Success", {
-        description: "AI generated answer has been generated",
+        description: "AI generated answer has been generated"
       });
     } catch (error) {
       toast.error("Error", {
-        description: error instanceof Error ? error.message : "There was a problem with your request",
+        description: error instanceof Error ? error.message : "There was a problem with your request"
       });
     } finally {
       setIsAISubmitting(false);
@@ -153,7 +151,7 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
           />
 
           <div className="flex justify-end">
-            <Button type="submit" className="primary-gradient w-fit">
+            <Button type="submit" className="primary-gradient w-fit" disabled={isAnswering}>
               {isAnswering ? (
                 <>
                   <ReloadIcon className="mr-2 size-4 animate-spin" />

@@ -1,6 +1,11 @@
 import "@testing-library/jest-dom";
 import { clearDB, connectDB, disconnectDB, isDBConnected } from "@/tests/config/db-integration";
 
+// We mock the next auth check function which we used for auth validation in the server actions, so jest dosent load next auth avoiding errors
+jest.mock("@/auth", () => ({
+  auth: jest.fn(() => Promise.resolve({ user: null }))
+}));
+
 // before everything runs, await the connection to the database
 beforeAll(async () => {
   await connectDB();
@@ -11,9 +16,14 @@ beforeEach(async () => {
   if (isDBConnected()) await clearDB();
 }, 10000);
 
-// after everything is done
+// after everything is done, after all test.
 afterAll(async () => {
   await disconnectDB();
+});
+
+// After every single test
+afterEach(async () => {
+  await clearDB();
 });
 
 process.on("SIGINT", async () => {
